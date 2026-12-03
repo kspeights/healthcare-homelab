@@ -27,6 +27,7 @@ services:
     restart: unless-stopped
     ports:
       - "8080:80"
+      - "8443:443"
     volumes:
       - logvolume01:/var/log
       - sitevolume:/var/www/localhost/htdocs/openemr/sites
