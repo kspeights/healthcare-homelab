@@ -103,3 +103,72 @@ The OpenEMR web interface loaded successfully, and administrator login was compl
 This is a personal educational environment, not a production healthcare system or a HIPAA-compliant deployment.
 
 All testing must use synthetic patient data.
+
+## Synthetic Patient Data Integration
+
+### Synthea Deployment
+
+Installed and configured Synthea, an open-source synthetic patient generator.
+
+- Generator: Synthea
+- Population: 25 synthetic patients
+- Geographic configuration: Georgia, USA
+- Output formats: CSV and FHIR
+- CSV output: `tools/synthea/output_bulk/csv/`
+- FHIR output: `tools/synthea/output_bulk/fhir/`
+
+### OpenEMR API Integration
+
+Configured the OpenEMR Standard REST API and registered an OAuth 2.0 client.
+
+Integration workflow:
+
+1. Enabled the OpenEMR Standard REST API.
+2. Registered and enabled an OAuth application.
+3. Authorized API access through Swagger UI.
+4. Verified patient retrieval through the API.
+5. Developed a Python script to read the Synthea CSV dataset.
+6. Mapped demographic data to OpenEMR patient fields.
+7. Authenticated API requests using OAuth bearer tokens.
+8. Created patient records through the OpenEMR patient API.
+
+### Data Mapping
+
+| Synthea CSV Field | OpenEMR API Field |
+|---|---|
+| FIRST | fname |
+| MIDDLE | mname |
+| LAST | lname |
+| PREFIX | title |
+| BIRTHDATE | DOB |
+| GENDER | sex |
+| ADDRESS | street |
+| CITY | city |
+| STATE | state |
+| ZIP | postal_code |
+
+Government identifiers and unnecessary financial information were excluded.
+
+### Import Validation
+
+**Result: 25 of 25 synthetic patients successfully imported.**
+
+- Initial patient creation tested individually.
+- API returned HTTP 201 Created.
+- No validation errors or internal errors were reported.
+- Patient records verified in the OpenEMR interface.
+- Remaining 24 patients imported through the Python script.
+
+### Automation
+
+Import script: `tools/openemr-import/import_patients.py`
+
+The script reads the Synthea CSV, maps demographic fields, uses OAuth bearer-token authentication, and records successful imports in a local progress log.
+
+### Security and Privacy
+
+- Synthetic patient data only.
+- No real patient information used.
+- OAuth credentials and access tokens are not committed to GitHub.
+- Local import progress logs are kept outside the repository.
+- This is a learning environment, not a production clinical system or a HIPAA-compliant deployment.
